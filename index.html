@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a2332" />
+<meta name="description" content="Operation Guidelines for factory operators and workers" />
+<title>Operation Guidelines</title>
+
+<!-- Multi-script font support (Latin, Arabic for Urdu, Bengali, Myanmar) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   THEME TOKENS
+   ============================================================ */
+:root {
+  --bg: #faf9f4;
+  --bg-card: #ffffff;
+  --bg-elevated: #f3f1e7;
+  --text: #1a2332;
+  --text-muted: #5a6573;
+  --border: #e6e3d4;
+  --accent: #d97520;
+  --accent-soft: #fdf0e2;
+  --warning-bg: #fff5d1;
+  --warning-border: #d4a300;
+  --warning-text: #5a4400;
+  --success: #16855f;
+  --error: #c92a2a;
+  --shadow-sm: 0 1px 2px rgba(26,35,50,0.05);
+  --shadow-md: 0 2px 6px rgba(26,35,50,0.04), 0 8px 24px rgba(26,35,50,0.06);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-display: 'IBM Plex Sans', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Noto Sans', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+html[data-theme="dark"] {
+  --bg: #0e1218;
+  --bg-card: #181d24;
+  --bg-elevated: #222831;
+  --text: #f0ede4;
+  --text-muted: #9ba5b1;
+  --border: #2a313b;
+  --accent: #ff9445;
+  --accent-soft: #2a1c10;
+  --warning-bg: #2d2412;
+  --warning-border: #d4a300;
+  --warning-text: #fad978;
+  --success: #4ade80;
+  --error: #ff7a7a;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Per-language fonts */
+html[lang="ur"]  { font-family: 'Noto Naskh Arabic', 'Noto Sans', sans-serif; }
+html[lang="bn"]  { font-family: 'Noto Sans Bengali', 'Noto Sans', sans-serif; }
+html[lang="my"]  { font-family: 'Noto Sans Myanmar', 'Noto Sans', sans-serif; }
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* { -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: background-color 0.25s, color 0.25s;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
+
+/* ============================================================
+   STICKY HEADER
+   ============================================================ */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; gap: 8px;
+  max-width: 760px; margin: 0 auto;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+}
+.brand-mark {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center; border-radius: 9px;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 14px; letter-spacing: -0.02em;
+}
+.brand-text {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 16px; letter-spacing: -0.01em; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-actions {
+  display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.icon-btn {
+  width: 42px; height: 42px;
+  border: none; background: transparent; color: var(--text);
+  border-radius: 10px; display: grid; place-items: center;
+  transition: background 0.15s;
+}
+.icon-btn:hover, .icon-btn:active { background: var(--bg-elevated); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.syncing svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lang-btn {
+  height: 42px; padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text);
+  border-radius: 10px; font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: border-color 0.15s;
+}
+.lang-btn:hover { border-color: var(--accent); }
+.lang-btn svg { width: 16px; height: 16px; }
+
+/* Search */
+.search-row {
+  padding: 4px 16px 12px;
+  max-width: 760px; margin: 0 auto;
+}
+.search-box { position: relative; }
+.search-box input {
+  width: 100%; height: 46px;
+  padding: 0 16px 0 44px; font-size: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text);
+  border-radius: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-box input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-box .search-icon {
+  position: absolute; inset-inline-start: 14px; top: 50%;
+  transform: translateY(-50%); width: 18px; height: 18px;
+  color: var(--text-muted); pointer-events: none;
+}
+.search-box .clear-btn {
+  position: absolute; inset-inline-end: 6px; top: 50%;
+  transform: translateY(-50%);
+  width: 34px; height: 34px; display: none; place-items: center;
+  border: none; background: transparent; color: var(--text-muted);
+  border-radius: 8px;
+}
+.search-box .clear-btn:hover { background: var(--bg-elevated); }
+.search-box.has-value .clear-btn { display: grid; }
+html[dir="rtl"] .search-box input { padding: 0 44px 0 16px; }
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+main { max-width: 760px; margin: 0 auto; padding: 18px 16px 32px; }
+.page-header { margin-bottom: 14px; }
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.15; margin-bottom: 4px;
+}
+.page-sub { color: var(--text-muted); font-size: 14px; }
+
+.sync-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 14px;
+  background: var(--bg-elevated); border-radius: 10px;
+  font-size: 13px; color: var(--text-muted); margin-bottom: 14px;
+}
+.sync-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-width: 0; flex: 1;
+}
+.sync-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--text-muted);
+}
+.sync-dot.synced { background: var(--success); }
+.sync-dot.offline { background: var(--warning-border); }
+.sync-dot.error   { background: var(--error); }
+.sync-dot.syncing { background: var(--accent); animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.sync-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Category chips */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 4px 16px 14px;
+  margin: 0 -16px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; padding: 9px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text);
+  border-radius: 999px; font-size: 14px; font-weight: 500;
+  transition: all 0.15s; white-space: nowrap;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.active {
+  background: var(--text); color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+.section {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.section.open { box-shadow: var(--shadow-md); }
+.section.important { border-color: var(--warning-border); }
+
+.section-header {
+  width: 100%; border: none; background: transparent; color: inherit;
+  padding: 14px 16px; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+  text-align: start; min-height: 64px;
+}
+.section-header:hover { background: var(--bg-elevated); }
+.section-title-wrap {
+  display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;
+}
+.section-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center;
+}
+.section.important .section-icon {
+  background: var(--warning-bg); color: var(--warning-text);
+}
+.section-icon svg { width: 22px; height: 22px; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 600; line-height: 1.3;
+  word-break: break-word;
+}
+.section-meta {
+  font-size: 12px; color: var(--text-muted); margin-top: 2px;
+}
+.section.important .section-meta strong {
+  color: var(--warning-text); font-weight: 700;
+}
+.chevron {
+  width: 24px; height: 24px; color: var(--text-muted);
+  transition: transform 0.25s ease; flex-shrink: 0;
+}
+.section.open .chevron { transform: rotate(180deg); }
+
+.section-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.section.open .section-body { grid-template-rows: 1fr; }
+.section-body > div { overflow: hidden; }
+.section-content {
+  padding: 4px 16px 18px; border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+/* Rule rows */
+.rule-row {
+  display: grid; grid-template-columns: 1fr; gap: 2px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border);
+}
+.rule-row:last-child { border-bottom: none; }
+@media (min-width: 520px) {
+  .rule-row { grid-template-columns: 0.9fr 1.4fr; gap: 16px; align-items: baseline; }
+}
+.rule-label {
+  font-weight: 600; font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.rule-value { font-size: 16px; color: var(--text); line-height: 1.5; }
+.rule-value .amount {
+  color: var(--accent); font-weight: 700;
+}
+
+/* Bullet list */
+.bullet-list { list-style: none; }
+.bullet-list li {
+  padding: 12px 0 12px 28px; position: relative;
+  font-size: 15px; line-height: 1.55;
+  border-bottom: 1px dashed var(--border);
+}
+.bullet-list li:last-child { border-bottom: none; }
+.bullet-list li::before {
+  content: ''; position: absolute;
+  inset-inline-start: 8px; top: 19px;
+  width: 7px; height: 7px;
+  background: var(--accent); border-radius: 50%;
+}
+html[dir="rtl"] .bullet-list li { padding: 12px 28px 12px 0; }
+
+/* Warning callout */
+.warning {
+  background: var(--warning-bg);
+  border-inline-start: 4px solid var(--warning-border);
+  color: var(--warning-text);
+  padding: 14px 16px; border-radius: 8px; margin: 14px 0;
+  font-size: 15px; font-weight: 500;
+  display: flex; gap: 10px; line-height: 1.5;
+}
+.warning svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+
+/* Empty state */
+.empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.empty svg { width: 48px; height: 48px; opacity: 0.4; margin-bottom: 12px; }
+.empty p { font-size: 15px; }
+
+/* Footer */
+footer {
+  padding: 24px 16px calc(40px + env(safe-area-inset-bottom));
+  text-align: center; font-size: 12px;
+  color: var(--text-muted); border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+footer p { margin-bottom: 4px; }
+
+/* ============================================================
+   LANGUAGE SHEET (BOTTOM MODAL)
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,20,25,0.5); z-index: 200;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 201;
+  background: var(--bg-card);
+  border-radius: 20px 20px 0 0;
+  padding: 12px 0 calc(20px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: 80vh; overflow-y: auto;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.18);
+}
+.sheet.open { transform: translateY(0); }
+.sheet-handle {
+  width: 40px; height: 4px; background: var(--border);
+  border-radius: 4px; margin: 0 auto 14px;
+}
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 600;
+  padding: 0 20px; margin-bottom: 10px;
+}
+.lang-option {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; font-size: 16px; text-align: start;
+}
+.lang-option:hover { background: var(--bg-elevated); }
+.lang-option.active { color: var(--accent); font-weight: 600; }
+.lang-option-left { display: flex; align-items: center; gap: 14px; }
+.lang-flag {
+  width: 32px; height: 32px;
+  background: var(--bg-elevated); border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 18px; font-weight: 700;
+  font-family: var(--font-display); color: var(--text-muted);
+}
+.lang-option.active .lang-flag { background: var(--accent); color: #fff; }
+.lang-native { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.lang-option.active .lang-native { color: var(--accent); opacity: 0.8; }
+.lang-option .check {
+  width: 22px; height: 22px; color: var(--accent); opacity: 0;
+}
+.lang-option.active .check { opacity: 1; }
+
+/* Mobile compact */
+@media (max-width: 380px) {
+  .brand-text { font-size: 15px; }
+  .lang-btn { padding: 0 8px; gap: 4px; }
+}
+
+/* Focus */
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* Highlight (search match) */
+mark.hl {
+  background: var(--warning-bg); color: var(--warning-text);
+  padding: 0 2px; border-radius: 3px;
+}
+
+/* Print */
+@media print {
+  header, .chips, .modal-overlay, .sheet, footer, .sync-bar { display: none !important; }
+  .section { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+  .section-body { grid-template-rows: 1fr !important; }
+  .section-body > div { overflow: visible !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     STICKY HEADER
+     ============================================================ -->
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">OG</div>
+      <div class="brand-text" data-i18n="brandTitle">Operation Guidelines</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="refreshBtn" aria-label="Refresh data" title="Refresh data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button class="lang-btn" id="langToggle" aria-label="Change language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="langLabel">EN</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-row">
+    <div class="search-box" id="searchBox">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="searchInput" data-i18n-attr="placeholder" data-i18n="searchPlaceholder" placeholder="Search guidelines..." autocomplete="off" />
+      <button class="clear-btn" id="clearBtn" aria-label="Clear search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main>
+  <div class="page-header">
+    <h1 class="page-title" data-i18n="pageTitle">Operation Guidelines</h1>
+    <p class="page-sub" data-i18n="pageSub">For factory operators and workers</p>
+  </div>
+
+  <div class="sync-bar">
+    <span class="sync-status">
+      <span class="sync-dot" id="syncDot"></span>
+      <span class="sync-label" id="syncLabel">Loading…</span>
+    </span>
+    <span id="langNameDisplay">English</span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div id="sections"></div>
+
+  <div id="emptyState" class="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <p data-i18n="emptyMsg">No results found.</p>
+  </div>
+</main>
+
+<footer>
+  <p data-i18n="footerText">Internal use only · Operations Department</p>
+</footer>
+
+<!-- Language modal -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" id="langSheetTitle" data-i18n="chooseLanguage">Choose language</div>
+  <div id="langList"></div>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   ❶ CONFIG — EDIT THIS WHEN YOU PUBLISH YOUR SHEET
+   ============================================================ */
+// After "Publish to Web" in Google Sheets, paste the CSV URL here.
+// It looks like: https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv
+// Leave blank to use only embedded data (no live sync).
+const SHEET_CSV_URL = https://docs.google.com/spreadsheets/d/e/2PACX-1vTSaf301BppCGeKZAe-nlvOMyvXk5SMsoubyI2p7CQxJ1NfHs9JM8C4kxDDezCFyhzVGLY2DgVMXgRe/pub?output=csv;
+
+// How often to auto-refresh in the background (milliseconds). 0 = only on page load.
+const AUTO_REFRESH_MS = 10 * 60 * 1000;  // every 10 minutes; // e.g. 10 * 60 * 1000 for every 10 min
+
+// Cache key for localStorage
+const CACHE_KEY = 'og-data-v1';
+
+/* ============================================================
+   ❷ LANGUAGES
+   ============================================================ */
+const LANGUAGES = {
+  en: { code: 'EN', name: 'English',       native: 'English',       dir: 'ltr', flag: 'EN' },
+  ms: { code: 'MS', name: 'Bahasa Melayu', native: 'Bahasa Melayu', dir: 'ltr', flag: 'MS' },
+  ur: { code: 'UR', name: 'Urdu',          native: 'اردو',           dir: 'rtl', flag: 'UR' },
+  bn: { code: 'BN', name: 'Bengali',       native: 'বাংলা',          dir: 'ltr', flag: 'BN' },
+  my: { code: 'MY', name: 'Burmese',       native: 'မြန်မာ',         dir: 'ltr', flag: 'MY' },
+  rh: { code: 'RH', name: 'Rohingya',      native: 'Ruáingga',      dir: 'ltr', flag: 'RH' }
+};
+
+/* ============================================================
+   ❸ UI STRINGS
+   ============================================================ */
+const I18N = {
+  en: { brandTitle:'Operation Guidelines', pageTitle:'Operation Guidelines', pageSub:'For factory operators and workers', searchPlaceholder:'Search guidelines...', emptyMsg:'No results found. Try a different search term.', chooseLanguage:'Choose language', footerText:'Internal use only · Operations Department', allCategory:'All', importantTag:'Important', synced:'Synced', offlineUsingCache:'Offline · using cache', usingEmbedded:'Using built-in data', syncing:'Syncing…', syncFailed:'Sync failed', justNow:'just now', minutesAgo:'min ago', hoursAgo:'hr ago', daysAgo:'d ago', items:'items' },
+  ms: { brandTitle:'Garis Panduan Operasi', pageTitle:'Garis Panduan Operasi', pageSub:'Untuk pengendali dan pekerja kilang', searchPlaceholder:'Cari garis panduan...', emptyMsg:'Tiada hasil. Cuba kata kunci lain.', chooseLanguage:'Pilih bahasa', footerText:'Untuk kegunaan dalaman · Jabatan Operasi', allCategory:'Semua', importantTag:'Penting', synced:'Disegerakkan', offlineUsingCache:'Luar talian · cache', usingEmbedded:'Data terbina dalam', syncing:'Menyegerak…', syncFailed:'Gagal segerak', justNow:'baru', minutesAgo:'min lalu', hoursAgo:'jam lalu', daysAgo:'hari lalu', items:'item' },
+  ur: { brandTitle:'آپریشن گائیڈ لائنز', pageTitle:'آپریشن گائیڈ لائنز', pageSub:'فیکٹری آپریٹرز اور کارکنوں کے لیے', searchPlaceholder:'گائیڈ لائنز تلاش کریں...', emptyMsg:'کوئی نتیجہ نہیں ملا۔', chooseLanguage:'زبان منتخب کریں', footerText:'صرف اندرونی استعمال · آپریشن ڈیپارٹمنٹ', allCategory:'سب', importantTag:'اہم', synced:'سنک ہو گیا', offlineUsingCache:'آف لائن · کیشڈ', usingEmbedded:'بلٹ ان ڈیٹا', syncing:'سنک ہو رہا ہے…', syncFailed:'سنک ناکام', justNow:'ابھی', minutesAgo:'منٹ پہلے', hoursAgo:'گھنٹے پہلے', daysAgo:'دن پہلے', items:'اشیاء' },
+  bn: { brandTitle:'অপারেশন নির্দেশিকা', pageTitle:'অপারেশন নির্দেশিকা', pageSub:'ফ্যাক্টরি অপারেটর এবং কর্মীদের জন্য', searchPlaceholder:'নির্দেশিকা খুঁজুন...', emptyMsg:'কোন ফলাফল পাওয়া যায়নি।', chooseLanguage:'ভাষা নির্বাচন করুন', footerText:'অভ্যন্তরীণ ব্যবহার · অপারেশন বিভাগ', allCategory:'সব', importantTag:'গুরুত্বপূর্ণ', synced:'সিঙ্ক হয়েছে', offlineUsingCache:'অফলাইন · ক্যাশড', usingEmbedded:'বিল্ট-ইন ডেটা', syncing:'সিঙ্ক হচ্ছে…', syncFailed:'সিঙ্ক ব্যর্থ', justNow:'এখনই', minutesAgo:'মিনিট আগে', hoursAgo:'ঘন্টা আগে', daysAgo:'দিন আগে', items:'আইটেম' },
+  my: { brandTitle:'လုပ်ငန်းလမ်းညွှန်ချက်များ', pageTitle:'လုပ်ငန်းလမ်းညွှန်ချက်များ', pageSub:'စက်ရုံအလုပ်သမားများအတွက်', searchPlaceholder:'လမ်းညွှန်ချက်ရှာရန်...', emptyMsg:'ရလဒ်မရှိပါ။', chooseLanguage:'ဘာသာစကားရွေးပါ', footerText:'အတွင်းသုံးအတွက်သာ · လုပ်ငန်းဌာန', allCategory:'အားလုံး', importantTag:'အရေးကြီး', synced:'ပြီးပြီ', offlineUsingCache:'အော့ဖ်လိုင်း · ကက်ရှ်', usingEmbedded:'အတွင်းပါဒေတာ', syncing:'ပြုလုပ်နေသည်…', syncFailed:'မအောင်မြင်ပါ', justNow:'ယခုပင်', minutesAgo:'မိနစ်က', hoursAgo:'နာရီက', daysAgo:'ရက်က', items:'အရာများ' },
+  rh: { brandTitle:'Operation ór Niyom', pageTitle:'Operation ór Niyom', pageSub:'Factory ór kamot wála ókkól ór lá', searchPlaceholder:'Niyom hózo...', emptyMsg:'Hono natija fái nó.', chooseLanguage:'Zoban basé loó', footerText:'Bútorot lá · Operation Department', allCategory:'Beggún', importantTag:'Zorúri', synced:'Sync oiyé', offlineUsingCache:'Offline · cache', usingEmbedded:'Embedded data', syncing:'Sync goróiyé…', syncFailed:'Sync fail oiyé', justNow:'añjór', minutesAgo:'minute age', hoursAgo:'gónta age', daysAgo:'din age', items:'item' }
+};
+
+/* ============================================================
+   ❹ CATEGORIES (labels per language)
+   ============================================================ */
+const CATEGORY_LABELS = {"part-time":{"en":"Part-Time","ms":"Sambilan","ur":"پارٹ ٹائم","bn":"পার্ট টাইম","my":"အချိန်ပိုင်း","rh":"Part-Time"},"replacement":{"en":"Replacement","ms":"Penggantian","ur":"متبادل","bn":"প্রতিস্থাপন","my":"အစားထိုး","rh":"Replacement"},"attendance":{"en":"Attendance","ms":"Kehadiran","ur":"حاضری","bn":"উপস্থিতি","my":"တက်ရောက်မှု","rh":"Hájiri"},"allowance":{"en":"Allowance","ms":"Elaun","ur":"الاؤنس","bn":"ভাতা","my":"ထောက်ပံ့ကြေး","rh":"Allowance"},"salary-advance":{"en":"Salary Advance","ms":"Pendahuluan","ur":"ایڈوانس تنخواہ","bn":"বেতন অগ্রিম","my":"လစာကြိုတင်","rh":"Salary Advance"},"leave":{"en":"Leave","ms":"Cuti","ur":"چھٹی","bn":"ছুটি","my":"ခွင့်","rh":"Sutti"},"overtime":{"en":"Overtime","ms":"OT","ur":"اوور ٹائم","bn":"ওভারটাইম","my":"အချိန်ပို","rh":"Overtime"},"claims":{"en":"Claims","ms":"Tuntutan","ur":"کلیمز","bn":"ক্লেইম","my":"တောင်းခံမှု","rh":"Claims"},"medical":{"en":"Medical","ms":"Perubatan","ur":"میڈیکل","bn":"মেডিকেল","my":"ဆေးဘက်ဆိုင်ရာ","rh":"Medical"}};
+
+/* ============================================================
+   ❺ ICONS
+   ============================================================ */
+const ICONS = {
+  clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>',
+  tools:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  alert:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  clock:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  money:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  calendar:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  calculator:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="8" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>',
+  medical:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  receipt:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>',
+  info:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  swap:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+  sun:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+  moon:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  check:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  chevron:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+};
+
+/* ============================================================
+   ❻ EMBEDDED FALLBACK DATA (used when offline + no cache)
+   ============================================================ */
+const EMBEDDED_DATA = [{"id":"pt-rules","category":"part-time","type":"rules","icon":"clipboard","important":false,"title":{"en":"Part-Time Rules","ms":"Peraturan Kerja Sambilan"},"warning":null,"items":[{"label":{"en":"Eligibility","ms":"Kelayakan"},"value":{"en":"Open to internal staff (own company staff)","ms":"Terbuka kepada staf dalaman (staf syarikat sendiri)"}},{"label":{"en":"Working Hours","ms":"Waktu Kerja"},"value":{"en":"Based on assigned schedule / job requirement","ms":"Berdasarkan jadual yang ditetapkan / keperluan kerja"}},{"label":{"en":"Job Type","ms":"Jenis Kerja"},"value":{"en":"Hygiene, sorting, maintenance, and other operational-related tasks","ms":"Kebersihan, pengasingan, penyelenggaraan, dan tugas operasi lain"}},{"label":{"en":"Normal Day Rate","ms":"Kadar Hari Biasa"},"value":{"en":"RM85 for 8 hours work","ms":"RM85 untuk 8 jam kerja"}},{"label":{"en":"Public Holiday Rate","ms":"Kadar Cuti Umum"},"value":{"en":"RM100 for 8 hours work","ms":"RM100 untuk 8 jam kerja"}},{"label":{"en":"Additional Job Rate","ms":"Kadar Kerja Tambahan"},"value":{"en":"Subject to management approval","ms":"Tertakluk kepada kelulusan pengurusan"}},{"label":{"en":"Payment Method","ms":"Kaedah Pembayaran"},"value":{"en":"Claim or cash payment","ms":"Tuntutan atau bayaran tunai"}},{"label":{"en":"Approval Requirement","ms":"Keperluan Kelulusan"},"value":{"en":"Must be approved before work starts","ms":"Mesti diluluskan sebelum kerja bermula"}},{"label":{"en":"Attendance Records","ms":"Rekod Kehadiran"},"value":{"en":"Must be verified before payment","ms":"Mesti disahkan sebelum pembayaran"}}]},{"id":"pt-scope","category":"part-time","type":"rules","icon":"tools","important":false,"title":{"en":"Part-Time Job Scope","ms":"Skop Kerja Sambilan"},"warning":null,"items":[{"label":{"en":"Hygiene","ms":"Kebersihan"},"value":{"en":"Cleaning work area, equipment, and maintaining sanitation standards","ms":"Membersihkan kawasan kerja, peralatan, dan mengekalkan standard sanitasi"}},{"label":{"en":"Sorting","ms":"Pengasingan"},"value":{"en":"Sorting materials, products, or goods based on company requirement","ms":"Mengasingkan bahan, produk, atau barang mengikut keperluan syarikat"}},{"label":{"en":"Maintenance","ms":"Penyelenggaraan"},"value":{"en":"Basic maintenance support such as cleaning machines and assisting technicians","ms":"Sokongan penyelenggaraan asas seperti membersihkan mesin dan membantu juruteknik"}},{"label":{"en":"Others","ms":"Lain-lain"},"value":{"en":"Any operational task assigned by supervisor or management","ms":"Sebarang tugas operasi yang diberikan oleh penyelia atau pengurusan"}}]},{"id":"pt-notes","category":"part-time","type":"notes","icon":"alert","important":true,"title":{"en":"Part-Time Policy Notes","ms":"Nota Polisi Kerja Sambilan"},"warning":{"en":"Unauthorised part-time work will NOT be paid. Always get approval first.","ms":"Kerja sambilan tanpa kebenaran TIDAK akan dibayar. Sentiasa dapatkan kelulusan dahulu."},"items":[{"label":{"en":"","ms":""},"value":{"en":"Part-time work is only available to approved internal staff","ms":"Kerja sambilan hanya tersedia untuk staf dalaman yang diluluskan"}},{"label":{"en":"","ms":""},"value":{"en":"All job assignments must be approved before starting work","ms":"Semua tugasan kerja mesti diluluskan sebelum kerja bermula"}},{"label":{"en":"","ms":""},"value":{"en":"Payment is based only on completed and verified work","ms":"Pembayaran dibuat berdasarkan kerja yang siap dan disahkan sahaja"}},{"label":{"en":"","ms":""},"value":{"en":"Any additional job scope or special task rate must be approved by management","ms":"Sebarang skop kerja tambahan atau kadar tugas khas mesti diluluskan oleh pengurusan"}},{"label":{"en":"","ms":""},"value":{"en":"Unauthorised part-time work will not be paid","ms":"Kerja sambilan tanpa kebenaran tidak akan dibayar"}},{"label":{"en":"","ms":""},"value":{"en":"Payment can be made via claim or cash depending on arrangement","ms":"Pembayaran boleh dibuat melalui tuntutan atau tunai bergantung kepada aturan"}},{"label":{"en":"","ms":""},"value":{"en":"Management reserves the right to assign or change job scope when necessary","ms":"Pengurusan berhak menetapkan atau menukar skop kerja apabila perlu"}}]},{"id":"rep-rules","category":"replacement","type":"rules","icon":"swap","important":false,"title":{"en":"Replacement Staff Rules","ms":"Peraturan Staf Ganti"},"warning":null,"items":[{"label":{"en":"Purpose","ms":"Tujuan"},"value":{"en":"To cover staff absence with temporary replacement","ms":"Untuk menampung ketidakhadiran staf dengan pengganti sementara"}},{"label":{"en":"Eligibility","ms":"Kelayakan"},"value":{"en":"Applicable for operation staff only","ms":"Hanya untuk staf operasi sahaja"}},{"label":{"en":"Request Method","ms":"Kaedah Permohonan"},"value":{"en":"Must be approved by management before replacement starts","ms":"Mesti diluluskan oleh pengurusan sebelum penggantian bermula"}},{"label":{"en":"Replacement Type","ms":"Jenis Penggantian"},"value":{"en":"Internal staff or approved external replacement","ms":"Staf dalaman atau pengganti luar yang diluluskan"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Mandatory before replacement duty begins","ms":"Wajib sebelum tugas penggantian bermula"}},{"label":{"en":"Duration","ms":"Tempoh"},"value":{"en":"Temporary based on operational needs","ms":"Sementara berdasarkan keperluan operasi"}},{"label":{"en":"Payment","ms":"Bayaran"},"value":{"en":"Based on agreed daily / hourly rate","ms":"Berdasarkan kadar harian / sejam yang dipersetujui"}},{"label":{"en":"Unauthorised Replacement","ms":"Penggantian Tanpa Kebenaran"},"value":{"en":"Not allowed and will not be paid","ms":"Tidak dibenarkan dan tidak akan dibayar"}},{"label":{"en":"Replacement Period","ms":"Tempoh Penggantian"},"value":{"en":"Replacement must be completed within same month","ms":"Penggantian mesti diselesaikan dalam bulan yang sama"}}]},{"id":"rep-notes","category":"replacement","type":"notes","icon":"alert","important":true,"title":{"en":"Replacement Policy Notes","ms":"Nota Polisi Staf Ganti"},"warning":{"en":"Replacement without approval will NOT be recognised or paid.","ms":"Penggantian tanpa kelulusan TIDAK akan diiktiraf atau dibayar."},"items":[{"label":{"en":"","ms":""},"value":{"en":"Replacement work must be approved before starting","ms":"Kerja penggantian mesti diluluskan sebelum bermula"}},{"label":{"en":"","ms":""},"value":{"en":"Replacement staff must follow all company SOP and rules","ms":"Staf pengganti mesti mengikut semua SOP dan peraturan syarikat"}},{"label":{"en":"","ms":""},"value":{"en":"Any unapproved replacement will not be recognised or paid","ms":"Sebarang penggantian tanpa kelulusan tidak akan diiktiraf atau dibayar"}},{"label":{"en":"","ms":""},"value":{"en":"Replacement must be completed within same month it is assigned","ms":"Penggantian mesti diselesaikan dalam bulan yang sama ia ditugaskan"}},{"label":{"en":"","ms":""},"value":{"en":"Payment will only be processed based on verified attendance","ms":"Pembayaran hanya akan diproses berdasarkan kehadiran yang disahkan"}},{"label":{"en":"","ms":""},"value":{"en":"Management reserves the right to cancel or adjust replacement arrangement","ms":"Pengurusan berhak membatalkan atau menyesuaikan susunan penggantian"}}]},{"id":"att-rules","category":"attendance","type":"rules","icon":"clock","important":false,"title":{"en":"Working Hours & Attendance","ms":"Waktu Kerja & Kehadiran"},"warning":null,"items":[{"label":{"en":"Working Days","ms":"Hari Bekerja"},"value":{"en":"Monday to Sunday (shift system)","ms":"Isnin hingga Ahad (sistem syif)"}},{"label":{"en":"Working Hours","ms":"Waktu Kerja"},"value":{"en":"8:00 AM - 5:00 PM","ms":"8:00 pagi - 5:00 petang"}},{"label":{"en":"Shift System","ms":"Sistem Syif"},"value":{"en":"Based on company schedule","ms":"Berdasarkan jadual syarikat"}},{"label":{"en":"Check In Requirement","ms":"Daftar Masuk"},"value":{"en":"Must clock in before starting work","ms":"Mesti daftar masuk sebelum mula kerja"}},{"label":{"en":"Check Out Requirement","ms":"Daftar Keluar"},"value":{"en":"Must clock out after work ends","ms":"Mesti daftar keluar selepas kerja tamat"}},{"label":{"en":"Forgot Clock In / Out","ms":"Terlupa Daftar"},"value":{"en":"Must fill in attendance correction form and submit to HR","ms":"Mesti isi borang pembetulan kehadiran dan serah kepada HR"}},{"label":{"en":"Attendance Record","ms":"Rekod Kehadiran"},"value":{"en":"Based on system + HR verification","ms":"Berdasarkan sistem + pengesahan HR"}},{"label":{"en":"Lateness Impact","ms":"Kesan Lewat"},"value":{"en":"Late attendance will affect OT calculation and eligibility","ms":"Kehadiran lewat akan menjejaskan pengiraan OT dan kelayakan"}}]},{"id":"att-notes","category":"attendance","type":"notes","icon":"alert","important":false,"title":{"en":"Attendance Notes","ms":"Nota Kehadiran"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Employees are required to follow assigned shift schedules","ms":"Pekerja dikehendaki mengikut jadual syif yang ditetapkan"}},{"label":{"en":"","ms":""},"value":{"en":"Working hours may vary depending on operational needs","ms":"Waktu kerja mungkin berbeza bergantung kepada keperluan operasi"}},{"label":{"en":"","ms":""},"value":{"en":"Any failure to clock in or clock out must be reported immediately","ms":"Sebarang kegagalan daftar masuk atau keluar mesti dilaporkan dengan segera"}},{"label":{"en":"","ms":""},"value":{"en":"Attendance correction must be submitted using the official form","ms":"Pembetulan kehadiran mesti dihantar menggunakan borang rasmi"}},{"label":{"en":"","ms":""},"value":{"en":"Lateness will directly affect overtime calculation and eligibility","ms":"Lewat akan menjejaskan pengiraan OT dan kelayakan secara langsung"}},{"label":{"en":"","ms":""},"value":{"en":"Attendance records in the system are considered final unless corrected and approved by HR","ms":"Rekod kehadiran dalam sistem adalah muktamad melainkan dibetulkan dan diluluskan oleh HR"}}]},{"id":"aa-rules","category":"allowance","type":"rules","icon":"money","important":false,"title":{"en":"Attendance Allowance Rules","ms":"Peraturan Elaun Kehadiran"},"warning":null,"items":[{"label":{"en":"Eligibility","ms":"Kelayakan"},"value":{"en":"Employees with full attendance and approved planned leave","ms":"Pekerja dengan kehadiran penuh dan cuti dirancang yang diluluskan"}},{"label":{"en":"Allowance Amount","ms":"Jumlah Elaun"},"value":{"en":"RM200 per month","ms":"RM200 sebulan"}},{"label":{"en":"Planned Leave Definition","ms":"Definisi Cuti Dirancang"},"value":{"en":"Leave applied in advance and approved before taking leave","ms":"Cuti yang dimohon awal dan diluluskan sebelum diambil"}},{"label":{"en":"Planned Leave Notice","ms":"Notis Cuti Dirancang"},"value":{"en":"Must apply at least 1 week in advance (minimum 3 days for special approval cases)","ms":"Mesti memohon sekurang-kurangnya 1 minggu awal (minimum 3 hari untuk kes kelulusan khas)"}},{"label":{"en":"Unplanned Leave Definition","ms":"Definisi Cuti Tidak Dirancang"},"value":{"en":"MC, emergency leave without valid reason, or leave without prior application","ms":"MC, cuti kecemasan tanpa sebab sah, atau cuti tanpa permohonan awal"}},{"label":{"en":"MC / Emergency Exception","ms":"Pengecualian MC / Kecemasan"},"value":{"en":"1 day MC or emergency leave with valid reason may still be eligible","ms":"1 hari MC atau cuti kecemasan dengan sebab sah mungkin masih layak"}},{"label":{"en":"Unplanned Leave Impact","ms":"Kesan Cuti Tidak Dirancang"},"value":{"en":"Will affect or reduce attendance allowance","ms":"Akan menjejaskan atau mengurangkan elaun kehadiran"}},{"label":{"en":"Applicable Level","ms":"Tahap Berkenaan"},"value":{"en":"All operations staff including operator, line leader, and supervisor","ms":"Semua staf operasi termasuk operator, ketua line, dan penyelia"}},{"label":{"en":"EPF & SOCSO","ms":"KWSP & SOCSO"},"value":{"en":"Attendance allowance is subject to EPF and SOCSO deduction","ms":"Elaun kehadiran tertakluk kepada potongan KWSP dan SOCSO"}},{"label":{"en":"Deduction Control","ms":"Kawalan Potongan"},"value":{"en":"Deduction amount is subject to management approval","ms":"Jumlah potongan tertakluk kepada kelulusan pengurusan"}},{"label":{"en":"Reinstatement","ms":"Pemulihan"},"value":{"en":"Allowance may be reinstated if attendance improves (subject to management approval)","ms":"Elaun mungkin dipulihkan jika kehadiran bertambah baik (tertakluk kepada kelulusan pengurusan)"}}]},{"id":"aa-notes","category":"allowance","type":"notes","icon":"alert","important":false,"title":{"en":"Attendance Allowance Notes","ms":"Nota Elaun Kehadiran"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Planned leave must be applied in advance before taking leave","ms":"Cuti dirancang mesti dimohon awal sebelum diambil"}},{"label":{"en":"","ms":""},"value":{"en":"Standard planned leave application must be submitted at least 1 week early","ms":"Permohonan cuti dirancang standard mesti dihantar sekurang-kurangnya 1 minggu awal"}},{"label":{"en":"","ms":""},"value":{"en":"In certain cases, planned leave may be accepted if applied at least 3 days in advance, subject to approval","ms":"Dalam kes tertentu, cuti dirancang mungkin diterima jika dimohon sekurang-kurangnya 3 hari awal, tertakluk kepada kelulusan"}},{"label":{"en":"","ms":""},"value":{"en":"Unplanned leave includes MC, emergency leave without valid reason, or any leave taken without prior application","ms":"Cuti tidak dirancang termasuk MC, cuti kecemasan tanpa sebab sah, atau sebarang cuti tanpa permohonan awal"}},{"label":{"en":"","ms":""},"value":{"en":"Mixed planned leave and unplanned leave in a month may reduce allowance eligibility","ms":"Gabungan cuti dirancang dan tidak dirancang dalam sebulan mungkin mengurangkan kelayakan elaun"}},{"label":{"en":"","ms":""},"value":{"en":"Any deduction or reinstatement is subject to management approval","ms":"Sebarang potongan atau pemulihan tertakluk kepada kelulusan pengurusan"}},{"label":{"en":"","ms":""},"value":{"en":"All attendance records are based on HR system verification","ms":"Semua rekod kehadiran berdasarkan pengesahan sistem HR"}}]},{"id":"sa-rules","category":"salary-advance","type":"rules","icon":"money","important":false,"title":{"en":"Salary Advance Rules","ms":"Peraturan Pendahuluan Gaji"},"warning":null,"items":[{"label":{"en":"Eligible Employees","ms":"Pekerja Layak"},"value":{"en":"Permanent Staff and Part-time worker","ms":"Staf Tetap dan Pekerja Sambilan"}},{"label":{"en":"Maximum Amount","ms":"Jumlah Maksimum"},"value":{"en":"RM300 per application","ms":"RM300 setiap permohonan"}},{"label":{"en":"Above RM300","ms":"Melebihi RM300"},"value":{"en":"Must provide valid reason and require HR approval","ms":"Mesti berikan sebab yang sah dan memerlukan kelulusan HR"}},{"label":{"en":"Application Method","ms":"Kaedah Permohonan"},"value":{"en":"Submit via Google Form","ms":"Hantar melalui Google Form"}},{"label":{"en":"Submission Deadline","ms":"Tarikh Akhir"},"value":{"en":"Before 18th of each month","ms":"Sebelum 18hb setiap bulan"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Subject to HR approval","ms":"Tertakluk kepada kelulusan HR"}},{"label":{"en":"Repayment","ms":"Pembayaran Balik"},"value":{"en":"Deducted from monthly salary","ms":"Dipotong dari gaji bulanan"}},{"label":{"en":"Eligibility Condition","ms":"Syarat Kelayakan"},"value":{"en":"Must have active employment status","ms":"Mesti mempunyai status pekerjaan aktif"}}]},{"id":"sa-notes","category":"salary-advance","type":"notes","icon":"alert","important":false,"title":{"en":"Salary Advance Notes","ms":"Nota Pendahuluan Gaji"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Salary advance is only for urgent financial needs","ms":"Pendahuluan gaji hanya untuk keperluan kewangan yang mendesak"}},{"label":{"en":"","ms":""},"value":{"en":"Applications after 18th will not be accepted for that month","ms":"Permohonan selepas 18hb tidak akan diterima untuk bulan tersebut"}},{"label":{"en":"","ms":""},"value":{"en":"HR reserves the right to approve or reject any application","ms":"HR berhak meluluskan atau menolak sebarang permohonan"}},{"label":{"en":"","ms":""},"value":{"en":"Amount above RM300 requires justification and additional approval","ms":"Jumlah melebihi RM300 memerlukan justifikasi dan kelulusan tambahan"}},{"label":{"en":"","ms":""},"value":{"en":"Employee must ensure salary deduction does not affect net pay critically","ms":"Pekerja mesti memastikan potongan gaji tidak menjejaskan gaji bersih secara kritikal"}}]},{"id":"leave-entitlement","category":"leave","type":"rules","icon":"calendar","important":false,"title":{"en":"Leave Entitlement","ms":"Kelayakan Cuti"},"warning":null,"items":[{"label":{"en":"Permit Operator","ms":"Permit Operator"},"value":{"en":"AL: 7 days · MC: 2 days","ms":"CT: 7 hari · MC: 2 hari"}},{"label":{"en":"Outsourcing Worker","ms":"Pekerja Outsource"},"value":{"en":"AL: 5 days · MC: 2 days","ms":"CT: 5 hari · MC: 2 hari"}},{"label":{"en":"Supervisor (Foreign)","ms":"Penyelia (Warga Asing)"},"value":{"en":"AL: 12 days · MC: 18 days","ms":"CT: 12 hari · MC: 18 hari"}},{"label":{"en":"Malaysian & Executive","ms":"Warganegara & Eksekutif"},"value":{"en":"Based on employment contract","ms":"Berdasarkan kontrak pekerjaan"}}]},{"id":"leave-application","category":"leave","type":"rules","icon":"clipboard","important":false,"title":{"en":"Leave Application Rules","ms":"Peraturan Permohonan Cuti"},"warning":null,"items":[{"label":{"en":"Application System","ms":"Sistem Permohonan"},"value":{"en":"Apply via AC Payroll & Hr.my apps","ms":"Mohon melalui aplikasi AC Payroll & Hr.my"}},{"label":{"en":"Application Notice","ms":"Notis Permohonan"},"value":{"en":"Must apply at least 1 week in advance","ms":"Mesti mohon sekurang-kurangnya 1 minggu awal"}},{"label":{"en":"Emergency Leave","ms":"Cuti Kecemasan"},"value":{"en":"Must inform supervisor immediately","ms":"Mesti maklumkan kepada penyelia dengan segera"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Subject to management / HR approval","ms":"Tertakluk kepada kelulusan pengurusan / HR"}},{"label":{"en":"Unapproved Leave","ms":"Cuti Tanpa Kelulusan"},"value":{"en":"Considered absenteeism","ms":"Dianggap sebagai ponteng"}}]},{"id":"leave-upl","category":"leave","type":"rules","icon":"calculator","important":false,"title":{"en":"Unpaid Leave (UPL) Calculation","ms":"Pengiraan Cuti Tanpa Bayar (UPL)"},"warning":null,"items":[{"label":{"en":"UPL Calculation","ms":"Pengiraan UPL"},"value":{"en":"Basic Salary / Total Days in Month","ms":"Gaji Asas / Jumlah Hari Dalam Bulan"}},{"label":{"en":"Purpose","ms":"Tujuan"},"value":{"en":"Used for unpaid leave deduction","ms":"Digunakan untuk potongan cuti tanpa bayar"}},{"label":{"en":"Basis","ms":"Asas"},"value":{"en":"Daily rate varies depending on month length","ms":"Kadar harian berbeza bergantung kepada panjang bulan"}}]},{"id":"leave-timeslip","category":"leave","type":"rules","icon":"clock","important":false,"title":{"en":"Time Slip Policy","ms":"Polisi Slip Masa"},"warning":null,"items":[{"label":{"en":"Time Slip Entitlement","ms":"Kelayakan Slip Masa"},"value":{"en":"Maximum 1 time per month","ms":"Maksimum 1 kali sebulan"}},{"label":{"en":"Duration Option 1","ms":"Pilihan Tempoh 1"},"value":{"en":"2 hours with rest break","ms":"2 jam dengan rehat"}},{"label":{"en":"Duration Option 2","ms":"Pilihan Tempoh 2"},"value":{"en":"3 hours without rest break","ms":"3 jam tanpa rehat"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Subject to supervisor approval","ms":"Tertakluk kepada kelulusan penyelia"}},{"label":{"en":"Usage","ms":"Penggunaan"},"value":{"en":"Only for short official / approved absence","ms":"Hanya untuk ketidakhadiran rasmi / diluluskan yang singkat"}},{"label":{"en":"Excess Usage","ms":"Penggunaan Berlebihan"},"value":{"en":"Not allowed or will be treated as leave or affect OT calculation","ms":"Tidak dibenarkan atau akan dianggap sebagai cuti atau menjejaskan pengiraan OT"}}]},{"id":"leave-balance","category":"leave","type":"rules","icon":"calendar","important":false,"title":{"en":"Leave Balance Policy","ms":"Polisi Baki Cuti"},"warning":null,"items":[{"label":{"en":"Annual Leave Balance","ms":"Baki Cuti Tahunan"},"value":{"en":"Must be used within the same calendar year","ms":"Mesti digunakan dalam tahun kalendar yang sama"}},{"label":{"en":"Unused AL","ms":"CT Tidak Digunakan"},"value":{"en":"Will be forfeited (burned)","ms":"Akan dilupuskan (hangus)"}},{"label":{"en":"Unused MC","ms":"MC Tidak Digunakan"},"value":{"en":"Converted into medical allowance (claimable)","ms":"Ditukar kepada elaun perubatan (boleh dituntut)"}},{"label":{"en":"Carry Forward","ms":"Bawa Ke Hadapan"},"value":{"en":"Not allowed unless approved by management","ms":"Tidak dibenarkan melainkan diluluskan oleh pengurusan"}}]},{"id":"leave-notes","category":"leave","type":"notes","icon":"alert","important":true,"title":{"en":"Leave Important Notes","ms":"Nota Penting Cuti"},"warning":{"en":"All leave must be approved before taking leave, except emergency cases.","ms":"Semua cuti mesti diluluskan sebelum diambil, kecuali kes kecemasan."},"items":[{"label":{"en":"","ms":""},"value":{"en":"Leave must be approved before taking leave except emergency cases","ms":"Cuti mesti diluluskan sebelum diambil kecuali kes kecemasan"}},{"label":{"en":"","ms":""},"value":{"en":"Failure to apply leave properly will be considered absence","ms":"Kegagalan memohon cuti dengan betul akan dianggap sebagai ponteng"}},{"label":{"en":"","ms":""},"value":{"en":"Company reserves the right to reject leave based on manpower needs","ms":"Syarikat berhak menolak cuti berdasarkan keperluan tenaga kerja"}},{"label":{"en":"","ms":""},"value":{"en":"All leave records will be based on HR system records","ms":"Semua rekod cuti adalah berdasarkan rekod sistem HR"}}]},{"id":"ot-rules","category":"overtime","type":"rules","icon":"clock","important":false,"title":{"en":"Overtime (OT) Rules","ms":"Peraturan Kerja Lebih Masa (OT)"},"warning":null,"items":[{"label":{"en":"Normal OT Start","ms":"Mula OT Biasa"},"value":{"en":"After 5:15 PM (15 minutes grace period)","ms":"Selepas 5:15 petang (tempoh kelonggaran 15 minit)"}},{"label":{"en":"Saturday OT Start","ms":"Mula OT Sabtu"},"value":{"en":"After 2:15 PM (15 minutes grace period from 2:00 PM)","ms":"Selepas 2:15 petang (15 minit kelonggaran dari 2:00 petang)"}},{"label":{"en":"Sunday OT Start","ms":"Mula OT Ahad"},"value":{"en":"From 9:00 AM until work completion. 1 hour rest break will be deducted if work more than 5 hours","ms":"Dari 9:00 pagi hingga kerja selesai. 1 jam rehat akan dipotong jika kerja lebih 5 jam"}},{"label":{"en":"Friday Break Rule","ms":"Peraturan Rehat Jumaat"},"value":{"en":"Total 2 hours break applies (1 hour lunch + 1 hour Friday prayer) and will affect OT calculation","ms":"Jumlah 2 jam rehat dikenakan (1 jam makan + 1 jam solat Jumaat) dan akan menjejaskan pengiraan OT"}},{"label":{"en":"Lateness Impact","ms":"Kesan Lewat"},"value":{"en":"Late attendance may affect OT eligibility","ms":"Kehadiran lewat mungkin menjejaskan kelayakan OT"}},{"label":{"en":"Insufficient Working Hours","ms":"Waktu Kerja Tidak Mencukupi"},"value":{"en":"OT may be reduced or rejected","ms":"OT mungkin dikurangkan atau ditolak"}},{"label":{"en":"OT Approval","ms":"Kelulusan OT"},"value":{"en":"Must be approved before OT starts","ms":"Mesti diluluskan sebelum OT bermula"}},{"label":{"en":"Unauthorised OT","ms":"OT Tanpa Kebenaran"},"value":{"en":"Not allowed and not claimable","ms":"Tidak dibenarkan dan tidak boleh dituntut"}},{"label":{"en":"OT Submission","ms":"Penghantaran OT"},"value":{"en":"Must be submitted before month end","ms":"Mesti dihantar sebelum akhir bulan"}},{"label":{"en":"EPF & SOCSO","ms":"KWSP & SOCSO"},"value":{"en":"Overtime payment is not subject to EPF and SOCSO deduction","ms":"Bayaran OT tidak tertakluk kepada potongan KWSP dan SOCSO"}}]},{"id":"ot-calc","category":"overtime","type":"rules","icon":"calculator","important":false,"title":{"en":"OT Calculation Formula","ms":"Formula Pengiraan OT"},"warning":null,"items":[{"label":{"en":"OT Rate Formula","ms":"Formula Kadar OT"},"value":{"en":"Basic Salary / 26 Days / 7.5 Hours x 1.5 x Total OT Hours","ms":"Gaji Asas / 26 Hari / 7.5 Jam x 1.5 x Jumlah Jam OT"}}]},{"id":"ot-notes","category":"overtime","type":"notes","icon":"alert","important":false,"title":{"en":"OT Calculation Notes","ms":"Nota Pengiraan OT"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Overtime is only calculated after completion of normal working hours","ms":"OT hanya dikira selepas waktu kerja biasa selesai"}},{"label":{"en":"","ms":""},"value":{"en":"A 15-minute grace period applies before OT starts on normal working days and Saturday","ms":"Tempoh kelonggaran 15 minit dikenakan sebelum OT bermula pada hari kerja biasa dan Sabtu"}},{"label":{"en":"","ms":""},"value":{"en":"On Friday, total working time is adjusted due to 1 hour lunch break and 1 hour Friday prayer break","ms":"Pada hari Jumaat, jumlah waktu kerja diselaraskan kerana 1 jam rehat makan dan 1 jam rehat solat Jumaat"}},{"label":{"en":"","ms":""},"value":{"en":"The total 2 hour break will be excluded from working hours and will affect OT calculation","ms":"Jumlah 2 jam rehat akan dikeluarkan dari waktu kerja dan akan menjejaskan pengiraan OT"}},{"label":{"en":"","ms":""},"value":{"en":"Employees must complete actual working hours before OT is approved","ms":"Pekerja mesti melengkapkan waktu kerja sebenar sebelum OT diluluskan"}},{"label":{"en":"","ms":""},"value":{"en":"OT is based only on approved and verified working hours","ms":"OT berdasarkan waktu kerja yang diluluskan dan disahkan sahaja"}},{"label":{"en":"","ms":""},"value":{"en":"The company reserves the right to approve or reject the OT claims","ms":"Syarikat berhak meluluskan atau menolak tuntutan OT"}}]},{"id":"ot-epf","category":"overtime","type":"notes","icon":"info","important":false,"title":{"en":"EPF & SOCSO Treatment","ms":"Pengendalian KWSP & SOCSO"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Overtime payment is classified as non-contributory allowance for EPF and SOCSO purposes (if applicable under company payroll policy)","ms":"Bayaran OT dikelaskan sebagai elaun tanpa caruman untuk tujuan KWSP dan SOCSO (jika berkenaan di bawah polisi gaji syarikat)"}},{"label":{"en":"","ms":""},"value":{"en":"Final statutory treatment will follow Malaysian EPF and SOCSO regulations","ms":"Pengendalian statutori akhir akan mengikut peraturan KWSP dan SOCSO Malaysia"}}]},{"id":"claims-rules","category":"claims","type":"rules","icon":"receipt","important":false,"title":{"en":"Claims & Reimbursement","ms":"Tuntutan & Bayaran Balik"},"warning":null,"items":[{"label":{"en":"Receipt Required","ms":"Resit Diperlukan"},"value":{"en":"Mandatory","ms":"Wajib"}},{"label":{"en":"Submission Time","ms":"Masa Penghantaran"},"value":{"en":"Within allowed period","ms":"Dalam tempoh yang dibenarkan"}},{"label":{"en":"Petrol / Toll","ms":"Petrol / Tol"},"value":{"en":"Must attach receipt","ms":"Mesti lampirkan resit"}},{"label":{"en":"Meal Claim","ms":"Tuntutan Makanan"},"value":{"en":"Only approved work","ms":"Hanya untuk kerja yang diluluskan"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Required before claim","ms":"Diperlukan sebelum tuntutan"}}]},{"id":"claims-notes","category":"claims","type":"notes","icon":"alert","important":false,"title":{"en":"Claims Notes","ms":"Nota Tuntutan"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Incomplete claims will be rejected","ms":"Tuntutan tidak lengkap akan ditolak"}},{"label":{"en":"","ms":""},"value":{"en":"Only approved expenses are reimbursed","ms":"Hanya perbelanjaan yang diluluskan akan dibayar balik"}}]},{"id":"med-rules","category":"medical","type":"rules","icon":"medical","important":false,"title":{"en":"Medical Claim Rules","ms":"Peraturan Tuntutan Perubatan"},"warning":null,"items":[{"label":{"en":"Eligibility","ms":"Kelayakan"},"value":{"en":"Applicable to eligible employees under company policy","ms":"Berkenaan kepada pekerja yang layak di bawah polisi syarikat"}},{"label":{"en":"Claim Type","ms":"Jenis Tuntutan"},"value":{"en":"Normal outpatient medical treatment","ms":"Rawatan perubatan pesakit luar biasa"}},{"label":{"en":"Claimable Medical Type","ms":"Jenis Perubatan Boleh Dituntut"},"value":{"en":"Health supplement, medical equipment, dental, spectacles, and medicine","ms":"Suplemen kesihatan, peralatan perubatan, pergigian, cermin mata, dan ubat"}},{"label":{"en":"Supporting Document","ms":"Dokumen Sokongan"},"value":{"en":"Original receipt and medical document required","ms":"Resit asal dan dokumen perubatan diperlukan"}},{"label":{"en":"Submission Method","ms":"Kaedah Penghantaran"},"value":{"en":"Submit claim form with supporting documents","ms":"Hantar borang tuntutan dengan dokumen sokongan"}},{"label":{"en":"Submission Timeline","ms":"Tempoh Penghantaran"},"value":{"en":"Must be submitted within the same month","ms":"Mesti dihantar dalam bulan yang sama"}},{"label":{"en":"Reimbursement Method","ms":"Kaedah Bayaran Balik"},"value":{"en":"Processed 1 time per month during salary advance payment","ms":"Diproses 1 kali sebulan semasa bayaran pendahuluan gaji"}},{"label":{"en":"Annual Claim Limit","ms":"Had Tuntutan Tahunan"},"value":{"en":"Maximum RM300 per year","ms":"Maksimum RM300 setahun"}},{"label":{"en":"Balance Carry Forward","ms":"Baki Dibawa Ke Hadapan"},"value":{"en":"Unused medical balance can be carried forward to the following year","ms":"Baki perubatan yang tidak digunakan boleh dibawa ke tahun berikutnya"}},{"label":{"en":"New Annual Limit","ms":"Had Tahunan Baru"},"value":{"en":"Carried forward balance will be added to new RM300 yearly entitlement","ms":"Baki dibawa ke hadapan akan ditambah dengan kelayakan tahunan RM300 baru"}},{"label":{"en":"Excess Usage","ms":"Penggunaan Berlebihan"},"value":{"en":"Any amount exceeding available balance may affect monthly salary deduction","ms":"Sebarang jumlah melebihi baki yang ada mungkin menjejaskan potongan gaji bulanan"}},{"label":{"en":"Approval","ms":"Kelulusan"},"value":{"en":"Subject to HR verification","ms":"Tertakluk kepada pengesahan HR"}},{"label":{"en":"Claim Status","ms":"Status Tuntutan"},"value":{"en":"Only approved claims will be reimbursed","ms":"Hanya tuntutan yang diluluskan akan dibayar balik"}}]},{"id":"med-categories","category":"medical","type":"rules","icon":"medical","important":false,"title":{"en":"Claimable Medical Categories","ms":"Kategori Perubatan Boleh Dituntut"},"warning":null,"items":[{"label":{"en":"Health Supplement","ms":"Suplemen Kesihatan"},"value":{"en":"Vitamins, nutrition supplements, and approved health products","ms":"Vitamin, suplemen nutrisi, dan produk kesihatan yang diluluskan"}},{"label":{"en":"Medical Equipment","ms":"Peralatan Perubatan"},"value":{"en":"Thermometer, blood pressure monitor, support equipment, etc","ms":"Termometer, alat ukur tekanan darah, alat sokongan, dll"}},{"label":{"en":"Dental","ms":"Pergigian"},"value":{"en":"Dental treatment, consultation, and medication","ms":"Rawatan pergigian, konsultasi, dan ubat"}},{"label":{"en":"Spectacles","ms":"Cermin Mata"},"value":{"en":"Prescription glasses and vision-related expenses","ms":"Cermin mata preskripsi dan perbelanjaan berkaitan penglihatan"}},{"label":{"en":"Medicine","ms":"Ubat"},"value":{"en":"Doctor-prescribed medicine and approved pharmacy purchases","ms":"Ubat yang dipreskripsi doktor dan pembelian farmasi yang diluluskan"}}]},{"id":"med-notes","category":"medical","type":"notes","icon":"alert","important":false,"title":{"en":"Medical Claim Notes","ms":"Nota Tuntutan Perubatan"},"warning":null,"items":[{"label":{"en":"","ms":""},"value":{"en":"Employees must provide complete and valid receipts for all claims","ms":"Pekerja mesti menyediakan resit yang lengkap dan sah untuk semua tuntutan"}},{"label":{"en":"","ms":""},"value":{"en":"Claims without supporting documents will not be processed","ms":"Tuntutan tanpa dokumen sokongan tidak akan diproses"}},{"label":{"en":"","ms":""},"value":{"en":"Medical reimbursement will be processed once per month together with salary advance process","ms":"Bayaran balik perubatan akan diproses sekali sebulan bersama dengan proses pendahuluan gaji"}},{"label":{"en":"","ms":""},"value":{"en":"Medical entitlement is limited to RM300 per year excluding carried forward balance","ms":"Kelayakan perubatan terhad kepada RM300 setahun tidak termasuk baki dibawa ke hadapan"}},{"label":{"en":"","ms":""},"value":{"en":"Unused medical balance can be combined with the new RM300 annual entitlement","ms":"Baki perubatan tidak digunakan boleh digabungkan dengan kelayakan tahunan RM300 baru"}},{"label":{"en":"","ms":""},"value":{"en":"Any excess usage beyond available balance may be deducted from salary or adjusted based on management approval","ms":"Sebarang penggunaan berlebihan melebihi baki sedia ada mungkin dipotong dari gaji atau diselaraskan berdasarkan kelulusan pengurusan"}},{"label":{"en":"","ms":""},"value":{"en":"Company reserves the right to approve or reject any medical claim submissions","ms":"Syarikat berhak meluluskan atau menolak sebarang penghantaran tuntutan perubatan"}}]},{"id":"med-additional","category":"medical","type":"rules","icon":"info","important":false,"title":{"en":"Medical Additional Info","ms":"Maklumat Tambahan Perubatan"},"warning":null,"items":[{"label":{"en":"Eligible Receipt","ms":"Resit Layak"},"value":{"en":"Official receipt only","ms":"Resit rasmi sahaja"}},{"label":{"en":"Expired Claim","ms":"Tuntutan Tamat Tempoh"},"value":{"en":"Late submission may be rejected","ms":"Penghantaran lewat mungkin ditolak"}},{"label":{"en":"Shared Claim","ms":"Tuntutan Dikongsi"},"value":{"en":"Claim under another person's name is not allowed","ms":"Tuntutan di bawah nama orang lain tidak dibenarkan"}},{"label":{"en":"Claim Verification","ms":"Pengesahan Tuntutan"},"value":{"en":"HR may request additional supporting documents","ms":"HR mungkin meminta dokumen sokongan tambahan"}},{"label":{"en":"Resignation Status","ms":"Status Peletakan Jawatan"},"value":{"en":"Pending claims may be reviewed during clearance process","ms":"Tuntutan tertunggak mungkin disemak semasa proses pelepasan"}}]}];
+
+/* ============================================================
+   ❼ STATE
+   ============================================================ */
+const state = {
+  lang: 'en', theme: 'light', category: 'all',
+  search: '', openSections: new Set(),
+  data: EMBEDDED_DATA, syncedAt: null, syncStatus: 'embedded' // 'embedded'|'cached'|'syncing'|'synced'|'error'
+};
+const $ = (s) => document.querySelector(s);
+const els = {
+  html: document.documentElement, themeIcon: $('#themeIcon'),
+  themeToggle: $('#themeToggle'), refreshBtn: $('#refreshBtn'),
+  langToggle: $('#langToggle'), langLabel: $('#langLabel'),
+  langNameDisplay: $('#langNameDisplay'),
+  searchInput: $('#searchInput'), searchBox: $('#searchBox'), clearBtn: $('#clearBtn'),
+  chips: $('#chips'), sections: $('#sections'), empty: $('#emptyState'),
+  modalOverlay: $('#modalOverlay'), langSheet: $('#langSheet'), langList: $('#langList'),
+  syncDot: $('#syncDot'), syncLabel: $('#syncLabel')
+};
+
+/* ============================================================
+   ❽ HELPERS
+   ============================================================ */
+function t(key) { return I18N[state.lang]?.[key] ?? I18N.en[key] ?? key; }
+
+// Resolve translated text with fallback: lang → en
+function tx(obj) {
+  if (!obj) return '';
+  return obj[state.lang] || obj.en || '';
+}
+
+function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Highlight RM amounts and emphasize them
+function formatValue(text) {
+  if (!text) return '';
+  let html = escapeHtml(text);
+  // Highlight RM amounts (e.g. RM85, RM 300, RM3,500)
+  html = html.replace(/\b(RM\s?\d{1,3}(?:,\d{3})*(?:\.\d+)?)\b/g, '<span class="amount">$1</span>');
+  return html;
+}
+
+function highlightSearch(html, query) {
+  if (!query) return html;
+  const re = new RegExp('(' + escapeReg(query) + ')', 'gi');
+  return html.replace(/(>)([^<]+)(<|$)/g, (m, a, text, b) =>
+    a + text.replace(re, '<mark class="hl">$1</mark>') + b);
+}
+
+function matchesSearch(section, query) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  if (tx(section.title).toLowerCase().includes(q)) return true;
+  return section.items.some(it =>
+    tx(it.label).toLowerCase().includes(q) ||
+    tx(it.value).toLowerCase().includes(q)
+  );
+}
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const diff = (Date.now() - ts) / 1000;
+  if (diff < 60) return t('justNow');
+  if (diff < 3600) return Math.floor(diff/60) + ' ' + t('minutesAgo');
+  if (diff < 86400) return Math.floor(diff/3600) + ' ' + t('hoursAgo');
+  return Math.floor(diff/86400) + ' ' + t('daysAgo');
+}
+
+/* ============================================================
+   ❾ CSV PARSER (handles quoted fields with commas and embedded quotes)
+   ============================================================ */
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false, i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i+1] === '"') { field += '"'; i += 2; continue; }
+        inQuotes = false; i++;
+      } else { field += c; i++; }
+    } else {
+      if (c === '"') { inQuotes = true; i++; }
+      else if (c === ',') { row.push(field); field = ''; i++; }
+      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; }
+      else if (c === '\r') { i++; }
+      else { field += c; i++; }
+    }
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function csvToData(csv) {
+  const rows = parseCSV(csv);
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.trim());
+  const idx = (name) => headers.indexOf(name);
+  const sectionMap = {};
+  const order = [];
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    if (!row[idx('section_id')] || row.every(c => !c)) continue;
+    const sid = row[idx('section_id')];
+    if (!sectionMap[sid]) {
+      order.push(sid);
+      sectionMap[sid] = {
+        id: sid,
+        category: row[idx('category')] || '',
+        type: row[idx('type')] || 'rules',
+        icon: row[idx('icon')] || 'clipboard',
+        important: (row[idx('is_important')] || '').toUpperCase() === 'TRUE',
+        title: {
+          en: row[idx('section_title_en')] || '',
+          ms: row[idx('section_title_ms')] || '',
+          ur: row[idx('section_title_ur')] || '',
+          bn: row[idx('section_title_bn')] || '',
+          my: row[idx('section_title_my')] || '',
+          rh: row[idx('section_title_rh')] || ''
+        },
+        warning: row[idx('warning_en')] ? {
+          en: row[idx('warning_en')] || '',
+          ms: row[idx('warning_ms')] || '',
+          ur: row[idx('warning_ur')] || '',
+          bn: row[idx('warning_bn')] || '',
+          my: row[idx('warning_my')] || '',
+          rh: row[idx('warning_rh')] || ''
+        } : null,
+        items: []
+      };
+    }
+    sectionMap[sid].items.push({
+      label: {
+        en: row[idx('label_en')] || '',
+        ms: row[idx('label_ms')] || '',
+        ur: row[idx('label_ur')] || '',
+        bn: row[idx('label_bn')] || '',
+        my: row[idx('label_my')] || '',
+        rh: row[idx('label_rh')] || ''
+      },
+      value: {
+        en: row[idx('value_en')] || '',
+        ms: row[idx('value_ms')] || '',
+        ur: row[idx('value_ur')] || '',
+        bn: row[idx('value_bn')] || '',
+        my: row[idx('value_my')] || '',
+        rh: row[idx('value_rh')] || ''
+      }
+    });
+  }
+  return order.map(id => sectionMap[id]);
+}
+
+/* ============================================================
+   ❿ SYNC LOGIC
+   ============================================================ */
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || !Array.isArray(obj.data)) return null;
+    return obj;
+  } catch (e) { return null; }
+}
+
+function saveCache(data) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ data, syncedAt: Date.now() }));
+  } catch (e) { console.warn('Cache save failed', e); }
+}
+
+async function syncFromSheet() {
+  if (!SHEET_CSV_URL) return;
+  setSyncStatus('syncing');
+  els.refreshBtn.classList.add('syncing');
+  try {
+    const res = await fetch(SHEET_CSV_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const data = csvToData(text);
+    if (!data.length) throw new Error('No data parsed');
+    state.data = data;
+    state.syncedAt = Date.now();
+    saveCache(data);
+    setSyncStatus('synced');
+    renderAll();
+  } catch (e) {
+    console.warn('Sync failed:', e);
+    setSyncStatus(state.syncedAt ? 'cached' : (state.data === EMBEDDED_DATA ? 'embedded' : 'error'));
+  } finally {
+    els.refreshBtn.classList.remove('syncing');
+  }
+}
+
+function setSyncStatus(status) {
+  state.syncStatus = status;
+  const dot = els.syncDot;
+  const label = els.syncLabel;
+  dot.className = 'sync-dot';
+  if (status === 'syncing') { dot.classList.add('syncing'); label.textContent = t('syncing'); }
+  else if (status === 'synced') { dot.classList.add('synced'); label.textContent = t('synced') + ' · ' + timeAgo(state.syncedAt); }
+  else if (status === 'cached') { dot.classList.add('offline'); label.textContent = t('offlineUsingCache') + (state.syncedAt ? ' (' + timeAgo(state.syncedAt) + ')' : ''); }
+  else if (status === 'error') { dot.classList.add('error'); label.textContent = t('syncFailed'); }
+  else { dot.classList.add('offline'); label.textContent = t('usingEmbedded'); }
+}
+
+/* ============================================================
+   ⓫ RENDERING
+   ============================================================ */
+function renderLangSheet() {
+  els.langList.innerHTML = Object.entries(LANGUAGES).map(([code, lang]) => `
+    <button class="lang-option ${code === state.lang ? 'active' : ''}" data-lang="${code}">
+      <span class="lang-option-left">
+        <span class="lang-flag">${lang.flag}</span>
+        <span>
+          <div>${escapeHtml(lang.name)}</div>
+          <div class="lang-native">${escapeHtml(lang.native)}</div>
+        </span>
+      </span>
+      <span class="check">${ICONS.check}</span>
+    </button>
+  `).join('');
+  els.langList.querySelectorAll('.lang-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setLanguage(btn.dataset.lang);
+      closeLangSheet();
+    });
+  });
+}
+
+function getCategoriesInData() {
+  const cats = new Set();
+  state.data.forEach(s => cats.add(s.category));
+  return Array.from(cats);
+}
+
+function renderChips() {
+  const cats = getCategoriesInData();
+  const items = [{ id: 'all', label: { [state.lang]: t('allCategory') } }];
+  cats.forEach(c => {
+    items.push({ id: c, label: CATEGORY_LABELS[c] || { en: c } });
+  });
+  els.chips.innerHTML = items.map(c => `
+    <button class="chip ${c.id === state.category ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">
+      ${escapeHtml(c.id === 'all' ? t('allCategory') : (c.label[state.lang] || c.label.en || c.id))}
+    </button>
+  `).join('');
+  els.chips.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      state.category = chip.dataset.cat;
+      renderChips();
+      renderSections();
+    });
+  });
+}
+
+function renderSections() {
+  const q = state.search.trim();
+  const filtered = state.data.filter(s => {
+    if (state.category !== 'all' && s.category !== state.category) return false;
+    if (!matchesSearch(s, q)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    els.sections.innerHTML = '';
+    els.empty.hidden = false;
+    return;
+  }
+  els.empty.hidden = true;
+  const autoOpen = q.length > 0;
+
+  els.sections.innerHTML = filtered.map(section => {
+    const isOpen = autoOpen || state.openSections.has(section.id);
+    const titleText = tx(section.title);
+    const iconSvg = ICONS[section.icon] || ICONS.clipboard;
+    const importantTag = section.important ? `<strong>${t('importantTag')}</strong> · ` : '';
+    const itemCount = section.items.length;
+
+    let body = '';
+    if (section.warning) {
+      const warnText = tx(section.warning);
+      if (warnText) {
+        body += `<div class="warning">${ICONS.alert}<span>${highlightSearch(escapeHtml(warnText), q)}</span></div>`;
+      }
+    }
+    if (section.type === 'rules') {
+      body += section.items.map(it => {
+        const label = tx(it.label);
+        const value = tx(it.value);
+        return `<div class="rule-row">
+          <div class="rule-label">${highlightSearch(escapeHtml(label), q)}</div>
+          <div class="rule-value">${highlightSearch(formatValue(value), q)}</div>
+        </div>`;
+      }).join('');
+    } else {
+      body += '<ul class="bullet-list">' + section.items.map(it =>
+        `<li>${highlightSearch(formatValue(tx(it.value)), q)}</li>`
+      ).join('') + '</ul>';
+    }
+
+    return `
+      <div class="section ${isOpen ? 'open' : ''} ${section.important ? 'important' : ''}" data-id="${escapeHtml(section.id)}">
+        <button class="section-header" aria-expanded="${isOpen}">
+          <div class="section-title-wrap">
+            <div class="section-icon">${iconSvg}</div>
+            <div>
+              <div class="section-title">${highlightSearch(escapeHtml(titleText), q)}</div>
+              <div class="section-meta">${importantTag}${itemCount} ${t('items')}</div>
+            </div>
+          </div>
+          <span class="chevron">${ICONS.chevron}</span>
+        </button>
+        <div class="section-body">
+          <div><div class="section-content">${body}</div></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  els.sections.querySelectorAll('.section').forEach(el => {
+    const id = el.dataset.id;
+    el.querySelector('.section-header').addEventListener('click', () => {
+      if (state.openSections.has(id)) { state.openSections.delete(id); el.classList.remove('open'); }
+      else { state.openSections.add(id); el.classList.add('open'); }
+    });
+  });
+}
+
+function renderI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const attr = el.dataset.i18nAttr;
+    const val = t(key);
+    if (attr) el.setAttribute(attr, val);
+    else el.textContent = val;
+  });
+  els.langNameDisplay.textContent = LANGUAGES[state.lang].native;
+  els.langLabel.textContent = LANGUAGES[state.lang].code;
+  setSyncStatus(state.syncStatus);
+}
+
+function renderAll() { renderI18n(); renderChips(); renderSections(); renderLangSheet(); }
+
+/* ============================================================
+   ⓬ ACTIONS
+   ============================================================ */
+function setLanguage(code) {
+  if (!LANGUAGES[code]) return;
+  state.lang = code;
+  localStorage.setItem('og-lang', code);
+  els.html.setAttribute('lang', code);
+  els.html.setAttribute('dir', LANGUAGES[code].dir);
+  renderAll();
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  els.html.setAttribute('data-theme', theme);
+  localStorage.setItem('og-theme', theme);
+  const svg = (theme === 'dark' ? ICONS.sun : ICONS.moon).replace('<svg', '<svg id="themeIcon"');
+  els.themeIcon.outerHTML = svg;
+  els.themeIcon = $('#themeIcon');
+}
+
+function openLangSheet()  { els.modalOverlay.classList.add('open'); els.langSheet.classList.add('open'); }
+function closeLangSheet() { els.modalOverlay.classList.remove('open'); els.langSheet.classList.remove('open'); }
+
+/* ============================================================
+   ⓭ INIT
+   ============================================================ */
+function init() {
+  const savedLang = localStorage.getItem('og-lang');
+  const savedTheme = localStorage.getItem('og-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (savedLang && LANGUAGES[savedLang]) state.lang = savedLang;
+  setTheme(savedTheme);
+  els.html.setAttribute('lang', state.lang);
+  els.html.setAttribute('dir', LANGUAGES[state.lang].dir);
+
+  // Try cache first
+  const cached = loadCache();
+  if (cached) {
+    state.data = cached.data;
+    state.syncedAt = cached.syncedAt;
+    state.syncStatus = 'cached';
+  }
+
+  renderAll();
+
+  // Auto-fetch on load if URL configured
+  if (SHEET_CSV_URL) syncFromSheet();
+
+  // Periodic refresh
+  if (SHEET_CSV_URL && AUTO_REFRESH_MS > 0) {
+    setInterval(syncFromSheet, AUTO_REFRESH_MS);
+  }
+
+  // Wire up events
+  els.searchInput.addEventListener('input', (e) => {
+    state.search = e.target.value;
+    els.searchBox.classList.toggle('has-value', !!state.search);
+    renderSections();
+  });
+  els.clearBtn.addEventListener('click', () => {
+    els.searchInput.value = ''; state.search = '';
+    els.searchBox.classList.remove('has-value');
+    els.searchInput.focus(); renderSections();
+  });
+  els.themeToggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
+  els.refreshBtn.addEventListener('click', () => syncFromSheet());
+  els.langToggle.addEventListener('click', openLangSheet);
+  els.modalOverlay.addEventListener('click', closeLangSheet);
+  let startY = null;
+  els.langSheet.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; });
+  els.langSheet.addEventListener('touchmove', (e) => {
+    if (startY === null) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 60) { closeLangSheet(); startY = null; }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangSheet(); });
+
+  // Refresh sync label every 30s so "X min ago" stays current
+  setInterval(() => setSyncStatus(state.syncStatus), 30000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
